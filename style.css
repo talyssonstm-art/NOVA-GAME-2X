@@ -77,3 +77,28 @@ th { color: #8b85b8; font-size: 12px; }
 .controles { display: flex; gap: 10px; }
 .controles select { padding: 10px; border-radius: 8px; background: #231f47; color: #fff; border: 1px solid #383270; font-weight: bold; }
 #btn-girar { flex: 1; padding: 12px; background: #00e676; color: #0b0e14; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+/* Adaptação para Celular */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+    .side-esq {
+        border-right: none;
+        border-bottom: 1px solid #282452;
+    }
+    .side-dir {
+        height: 350px;
+        position: static;
+        border-left: none;
+        border-top: 1px solid #282452;
+    }
+    .banners {
+        grid-template-columns: 1fr;
+    }
+    .grid-jogos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    #busca {
+        width: 100%;
+    }
+}
