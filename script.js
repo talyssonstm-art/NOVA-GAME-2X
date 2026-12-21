@@ -3,7 +3,8 @@ let historicoSalvo = JSON.parse(localStorage.getItem('ng2x_historico')) || [];
 let nomeJogador = localStorage.getItem('ng2x_nome') || "Jogador VIP";
 
 let jogoAtual = "", simboloPrincipal = "🐯", girando = false;
-const simbolosBase = ["🍒", "🍊", "🔔", "💎", "⭐", "💰"];
+const simbolosBase = ["🧧", "🏮", "🪙", "💎", "🍊", "💰"];
+
 
 function formatarMoeda(v) { return v.toFixed(2).replace('.', ','); }
 

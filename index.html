@@ -8,33 +8,31 @@
 </head>
 <body>
     <div class="layout">
-        <!-- Menu Esquerdo -->
         <aside class="side-esq">
             <div class="logo">⚡ NOVA GAMES <span>2X</span></div>
-            <p class="sub">⭐ RÁPIDOS</p>
+            <p class="sub">⭐ SÉRIE FORTUNE</p>
             <div class="grid-rapido">
                 <button onclick="abrirJogo('Fortune Tiger 2X', '🐯')">🐯</button>
-                <button onclick="abrirCrash()">🚀</button>
-                <button onclick="abrirMines()">💣</button>
-                <button onclick="abrirJogo('Dice 2X', '🎲')">🎲</button>
-                <button onclick="abrirJogo('Roulette 2X', '🎡')">🎡</button>
-                <button onclick="abrirJogo('Crystal 2X', '💎')">💎</button>
+                <button onclick="abrirJogo('Fortune Ox 2X', '🐂')">🐂</button>
+                <button onclick="abrirJogo('Fortune Rabbit 2X', '🐰')">🐰</button>
+                <button onclick="abrirJogo('Fortune Mouse 2X', '🐭')">🐭</button>
+                <button onclick="abrirJogo('Fortune Dragon 2X', '🐉')">🐉</button>
+                <button onclick="abrirJogo('Fortune Panda 2X', '🐼')">🐼</button>
             </div>
             <nav class="menu">
                 <a href="#" class="ativo">🏠 Página Principal</a>
-                <a href="#jogos">🎰 Todos os Jogos</a>
+                <a href="#jogos">🎰 Série Fortune</a>
                 <a href="#apostas">🕒 Últimas Apostas</a>
                 <a href="#" onclick="resetarConta()">🔄 Resetar Saldo</a>
             </nav>
         </aside>
 
-        <!-- Centro -->
         <main class="centro">
             <header class="topo">
-                <input type="text" id="busca" placeholder="🔍 Buscar jogos..." onkeyup="filtrarJogos()">
+                <input type="text" id="busca" placeholder="🔍 Buscar jogos Fortune..." onkeyup="filtrarJogos()">
                 <div class="perfil">
                     <div class="saldo">R$ <span id="valor-saldo">100,00</span> <button id="btn-depositar">+</button></div>
-                    <div class="user" id="nome-usuario" onclick="mudarNome()" style="cursor:pointer" title="Clique para mudar nome">😎 Jogador VIP</div>
+                    <div class="user" id="nome-usuario" onclick="mudarNome()" style="cursor:pointer">😎 Jogador VIP</div>
                 </div>
             </header>
 
@@ -43,24 +41,24 @@
                     <div><h3>Depósitos Rápidos</h3><p>Recarregue e ganhe bônus</p></div><span>👑</span>
                 </div>
                 <div class="ban azul" onclick="abrirCrash()">
-                    <div><h3>Novo: Crash 2X</h3><p>Saque antes do foguete explodir!</p></div><span>🚀</span>
+                    <div><h3>Crash 2X</h3><p>Saque antes do foguete explodir!</p></div><span>🚀</span>
                 </div>
                 <div class="ban rosa" onclick="abrirMines()">
-                    <div><h3>Novo: Mines 2X</h3><p>Ache diamantes e evite as bombas</p></div><span>💣</span>
+                    <div><h3>Mines 2X</h3><p>Ache diamantes e evite bombas</p></div><span>💣</span>
                 </div>
             </section>
 
             <section id="jogos">
-                <h2>🔥 Jogos em Destaque</h2>
+                <h2>🔥 Coleção Fortune & Originais</h2>
                 <div class="grid-jogos">
-                    <div class="tile roxo" data-nome="fortune tiger" onclick="abrirJogo('Fortune Tiger 2X', '🐯')"><span>🐯</span><b>Fortune Tiger</b></div>
-                    <div class="tile rosa" data-nome="crash" onclick="abrirCrash()"><span>🚀</span><b>Crash (Ao Vivo)</b></div>
-                    <div class="tile azul" data-nome="dice" onclick="abrirJogo('Dice 2X', '🎲')"><span>🎲</span><b>Dice</b></div>
-                    <div class="tile ciano" data-nome="mines" onclick="abrirMines()"><span>💣</span><b>Mines (Campo)</b></div>
-                    <div class="tile laranja" data-nome="fortune ox" onclick="abrirJogo('Fortune Ox 2X', '🐂')"><span>🐂</span><b>Fortune Ox</b></div>
-                    <div class="tile verde" data-nome="roulette" onclick="abrirJogo('Roulette 2X', '🎡')"><span>🎡</span><b>Roulette</b></div>
-                    <div class="tile vermelho" data-nome="blackjack" onclick="abrirJogo('Black Jack 2X', '🃏')"><span>🃏</span><b>Black Jack</b></div>
-                    <div class="tile indigo" data-nome="crystal" onclick="abrirJogo('Crystal 2X', '💎')"><span>💎</span><b>Crystal</b></div>
+                    <div class="tile roxo" data-nome="fortune tiger tigre" onclick="abrirJogo('Fortune Tiger 2X', '🐯')"><span>🐯</span><b>Fortune Tiger</b></div>
+                    <div class="tile laranja" data-nome="fortune ox touro" onclick="abrirJogo('Fortune Ox 2X', '🐂')"><span>🐂</span><b>Fortune Ox</b></div>
+                    <div class="tile rosa" data-nome="fortune rabbit coelho" onclick="abrirJogo('Fortune Rabbit 2X', '🐰')"><span>🐰</span><b>Fortune Rabbit</b></div>
+                    <div class="tile indigo" data-nome="fortune mouse rato" onclick="abrirJogo('Fortune Mouse 2X', '🐭')"><span>🐭</span><b>Fortune Mouse</b></div>
+                    <div class="tile vermelho" data-nome="fortune dragon dragao" onclick="abrirJogo('Fortune Dragon 2X', '🐉')"><span>🐉</span><b>Fortune Dragon</b></div>
+                    <div class="tile verde" data-nome="fortune panda" onclick="abrirJogo('Fortune Panda 2X', '🐼')"><span>🐼</span><b>Fortune Panda</b></div>
+                    <div class="tile azul" data-nome="crash foguete" onclick="abrirCrash()"><span>🚀</span><b>Crash 2X</b></div>
+                    <div class="tile ciano" data-nome="mines minas" onclick="abrirMines()"><span>💣</span><b>Mines 2X</b></div>
                 </div>
             </section>
 
@@ -73,12 +71,11 @@
             </section>
         </main>
 
-        <!-- Chat Direito -->
         <aside class="side-dir">
             <div class="chat-head">💬 CHAT GERAL <small>🟢 147 online</small></div>
             <div class="chat-msgs" id="chat-mensagens">
-                <div class="msg"><b>🦊 Lucas:</b> Peguei 3.5x no Crash agora! 🔥</div>
-                <div class="msg"><b>🐼 Mariana:</b> Abri 4 diamantes seguidos no Mines!</div>
+                <div class="msg"><b>🦊 Lucas:</b> Fortune Rabbit soltou a carta 2X! 🐰🔥</div>
+                <div class="msg"><b>🐼 Mariana:</b> Fortune Dragon tá muito bom hoje!</div>
                 <div class="msg"><b>🦁 Rafael:</b> Boa sorte galera 🚀</div>
             </div>
             <form class="chat-form" onsubmit="enviarMensagemChat(event)">
@@ -88,14 +85,14 @@
         </aside>
     </div>
 
-    <!-- Modal 1: Roleta Slots -->
+    <!-- Modal 1: Roleta Série Fortune -->
     <div id="modal-jogo" class="modal oculto">
         <div class="modal-box">
-            <div class="modal-top"><h3 id="titulo-jogo-modal">Jogo</h3><button onclick="fecharModais()">✖</button></div>
+            <div class="modal-top"><h3 id="titulo-jogo-modal">Fortune</h3><button onclick="fecharModais()">✖</button></div>
             <div class="slots">
-                <div class="slot">🐯</div><div class="slot">💰</div><div class="slot">🍒</div>
-                <div class="slot">🔔</div><div class="slot">🐯</div><div class="slot">💎</div>
-                <div class="slot">🍊</div><div class="slot">⭐</div><div class="slot">🐯</div>
+                <div class="slot">🐯</div><div class="slot">💰</div><div class="slot">🧧</div>
+                <div class="slot">🏮</div><div class="slot">🐯</div><div class="slot">💎</div>
+                <div class="slot">🍊</div><div class="slot">🪙</div><div class="slot">🐯</div>
             </div>
             <p id="mensagem-resultado">Alinhe 3 iguais no meio para ganhar 2X!</p>
             <div class="controles">
@@ -105,7 +102,7 @@
         </div>
     </div>
 
-    <!-- Modal 2: Jogo CRASH -->
+    <!-- Modal 2: Crash -->
     <div id="modal-crash" class="modal oculto">
         <div class="modal-box">
             <div class="modal-top"><h3>🚀 CRASH 2X</h3><button onclick="fecharModais()">✖</button></div>
@@ -121,7 +118,7 @@
         </div>
     </div>
 
-    <!-- Modal 3: Jogo MINES -->
+    <!-- Modal 3: Mines -->
     <div id="modal-mines" class="modal oculto">
         <div class="modal-box">
             <div class="modal-top"><h3>💣 MINES 2X</h3><button onclick="fecharModais()">✖</button></div>
