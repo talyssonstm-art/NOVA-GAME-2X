@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA GAMES 2X</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Menu Esquerdo -->
+        <aside class="side-esq">
+            <div class="logo">⚡ NOVA GAMES <span>2X</span></div>
+            <p class="sub">⭐ RÁPIDOS</p>
+            <div class="grid-rapido">
+                <button onclick="abrirJogo('Fortune Tiger 2X', '🐯')">🐯</button>
+                <button onclick="abrirCrash()">🚀</button>
+                <button onclick="abrirMines()">💣</button>
+                <button onclick="abrirJogo('Dice 2X', '🎲')">🎲</button>
+                <button onclick="abrirJogo('Roulette 2X', '🎡')">🎡</button>
+                <button onclick="abrirJogo('Crystal 2X', '💎')">💎</button>
+            </div>
+            <nav class="menu">
+                <a href="#" class="ativo">🏠 Página Principal</a>
+                <a href="#jogos">🎰 Todos os Jogos</a>
+                <a href="#apostas">🕒 Últimas Apostas</a>
+                <a href="#" onclick="resetarConta()">🔄 Resetar Saldo</a>
+            </nav>
+        </aside>
+
+        <!-- Centro -->
+        <main class="centro">
+            <header class="topo">
+                <input type="text" id="busca" placeholder="🔍 Buscar jogos..." onkeyup="filtrarJogos()">
+                <div class="perfil">
+                    <div class="saldo">R$ <span id="valor-saldo">100,00</span> <button id="btn-depositar">+</button></div>
+                    <div class="user" id="nome-usuario" onclick="mudarNome()" style="cursor:pointer" title="Clique para mudar nome">😎 Jogador VIP</div>
+                </div>
+            </header>
+
+            <section class="banners">
+                <div class="ban roxo" onclick="document.getElementById('btn-depositar').click()">
+                    <div><h3>Depósitos Rápidos</h3><p>Recarregue e ganhe bônus</p></div><span>👑</span>
+                </div>
+                <div class="ban azul" onclick="abrirCrash()">
+                    <div><h3>Novo: Crash 2X</h3><p>Saque antes do foguete explodir!</p></div><span>🚀</span>
+                </div>
+                <div class="ban rosa" onclick="abrirMines()">
+                    <div><h3>Novo: Mines 2X</h3><p>Ache diamantes e evite as bombas</p></div><span>💣</span>
+                </div>
+            </section>
+
+            <section id="jogos">
+                <h2>🔥 Jogos em Destaque</h2>
+                <div class="grid-jogos">
+                    <div class="tile roxo" data-nome="fortune tiger" onclick="abrirJogo('Fortune Tiger 2X', '🐯')"><span>🐯</span><b>Fortune Tiger</b></div>
+                    <div class="tile rosa" data-nome="crash" onclick="abrirCrash()"><span>🚀</span><b>Crash (Ao Vivo)</b></div>
+                    <div class="tile azul" data-nome="dice" onclick="abrirJogo('Dice 2X', '🎲')"><span>🎲</span><b>Dice</b></div>
+                    <div class="tile ciano" data-nome="mines" onclick="abrirMines()"><span>💣</span><b>Mines (Campo)</b></div>
+                    <div class="tile laranja" data-nome="fortune ox" onclick="abrirJogo('Fortune Ox 2X', '🐂')"><span>🐂</span><b>Fortune Ox</b></div>
+                    <div class="tile verde" data-nome="roulette" onclick="abrirJogo('Roulette 2X', '🎡')"><span>🎡</span><b>Roulette</b></div>
+                    <div class="tile vermelho" data-nome="blackjack" onclick="abrirJogo('Black Jack 2X', '🃏')"><span>🃏</span><b>Black Jack</b></div>
+                    <div class="tile indigo" data-nome="crystal" onclick="abrirJogo('Crystal 2X', '💎')"><span>💎</span><b>Crystal</b></div>
+                </div>
+            </section>
+
+            <section id="apostas" class="historico">
+                <h2>📊 Últimas Apostas</h2>
+                <table>
+                    <thead><tr><th>Jogo</th><th>Jogador</th><th>Aposta</th><th>Resultado</th><th>Prêmio</th></tr></thead>
+                    <tbody id="lista-historico"><tr class="vazio"><td colspan="5">Nenhuma aposta ainda.</td></tr></tbody>
+                </table>
+            </section>
+        </main>
+
+        <!-- Chat Direito -->
+        <aside class="side-dir">
+            <div class="chat-head">💬 CHAT GERAL <small>🟢 147 online</small></div>
+            <div class="chat-msgs" id="chat-mensagens">
+                <div class="msg"><b>🦊 Lucas:</b> Peguei 3.5x no Crash agora! 🔥</div>
+                <div class="msg"><b>🐼 Mariana:</b> Abri 4 diamantes seguidos no Mines!</div>
+                <div class="msg"><b>🦁 Rafael:</b> Boa sorte galera 🚀</div>
+            </div>
+            <form class="chat-form" onsubmit="enviarMensagemChat(event)">
+                <input type="text" id="input-chat" placeholder="Digite aqui..." required>
+                <button type="submit">➤</button>
+            </form>
+        </aside>
+    </div>
+
+    <!-- Modal 1: Roleta Slots -->
+    <div id="modal-jogo" class="modal oculto">
+        <div class="modal-box">
+            <div class="modal-top"><h3 id="titulo-jogo-modal">Jogo</h3><button onclick="fecharModais()">✖</button></div>
+            <div class="slots">
+                <div class="slot">🐯</div><div class="slot">💰</div><div class="slot">🍒</div>
+                <div class="slot">🔔</div><div class="slot">🐯</div><div class="slot">💎</div>
+                <div class="slot">🍊</div><div class="slot">⭐</div><div class="slot">🐯</div>
+            </div>
+            <p id="mensagem-resultado">Alinhe 3 iguais no meio para ganhar 2X!</p>
+            <div class="controles">
+                <select id="valor-aposta"><option value="5">R$ 5</option><option value="10" selected>R$ 10</option><option value="25">R$ 25</option></select>
+                <button id="btn-girar" onclick="girarRoleta()">🎰 GIRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Jogo CRASH -->
+    <div id="modal-crash" class="modal oculto">
+        <div class="modal-box">
+            <div class="modal-top"><h3>🚀 CRASH 2X</h3><button onclick="fecharModais()">✖</button></div>
+            <div style="background:#110f26; padding:30px; border-radius:12px; margin-bottom:14px;">
+                <div id="foguete-icone" style="font-size:48px; margin-bottom:10px;">🚀</div>
+                <div id="crash-mult" style="font-size:38px; font-weight:900; color:#00e676;">1.00x</div>
+            </div>
+            <p id="crash-msg" style="margin-bottom:14px; font-weight:bold;">Aposte e clique em SACAR antes de explodir!</p>
+            <div class="controles">
+                <select id="crash-aposta"><option value="5">R$ 5</option><option value="10" selected>R$ 10</option><option value="25">R$ 25</option></select>
+                <button id="btn-crash-acao" onclick="acaoCrash()" style="flex:1; padding:12px; background:#00e676; color:#0b0e14; border:none; border-radius:8px; font-weight:bold; font-size:16px; cursor:pointer;">🚀 APOSTAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Jogo MINES -->
+    <div id="modal-mines" class="modal oculto">
+        <div class="modal-box">
+            <div class="modal-top"><h3>💣 MINES 2X</h3><button onclick="fecharModais()">✖</button></div>
+            <div id="grid-mines" style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; background:#110f26; padding:12px; border-radius:12px; margin-bottom:14px;"></div>
+            <p id="mines-msg" style="margin-bottom:14px; font-weight:bold;">Inicie a partida e encontre diamantes 💎</p>
+            <div class="controles">
+                <select id="mines-aposta"><option value="5">R$ 5</option><option value="10" selected>R$ 10</option><option value="25">R$ 25</option></select>
+                <button id="btn-mines-acao" onclick="acaoMines()" style="flex:1; padding:12px; background:#00e676; color:#0b0e14; border:none; border-radius:8px; font-weight:bold; font-size:16px; cursor:pointer;">💣 INICIAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
