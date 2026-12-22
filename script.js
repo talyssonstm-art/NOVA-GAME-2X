@@ -225,7 +225,20 @@ function clicarMina(idx, cel) {
         minesPremio *= 1.35;
         btn.innerText = `💰 SACAR R$ ${formatarMoeda(minesPremio)}`;
         document.getElementById('mines-msg').innerText = `💎 Diamante! Prêmio atual: R$ ${formatarMoeda(minesPremio)}`;
-    }
+    }function resgatarBonusDiario() {
+    saldoAtual += 50.00;
+    atualizarTela();
+    alert("🎁 Parabéns! Você resgatou R$ 50,00 de Bônus Diário!");
+}
+
+function filtrarCategoria(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('ativo'));
+    if (btn && btn.classList.contains('tab')) btn.classList.add('ativo');
+    document.querySelectorAll('.poster').forEach(p => {
+        p.style.display = (cat === 'todos' || p.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+    });
+}
+
 }
 
 atualizarTela();

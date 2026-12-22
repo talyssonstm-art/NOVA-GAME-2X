@@ -8,62 +8,118 @@
 </head>
 <body>
     <div class="layout">
+        <!-- Menu Esquerdo -->
         <aside class="side-esq">
             <div class="logo">⚡ NOVA GAMES <span>2X</span></div>
-            <p class="sub">⭐ SÉRIE FORTUNE</p>
             <div class="grid-rapido">
-                <button onclick="abrirJogo('Fortune Tiger 2X', '🐯')">🐯</button>
-                <button onclick="abrirJogo('Fortune Ox 2X', '🐂')">🐂</button>
-                <button onclick="abrirJogo('Fortune Rabbit 2X', '🐰')">🐰</button>
-                <button onclick="abrirJogo('Fortune Mouse 2X', '🐭')">🐭</button>
-                <button onclick="abrirJogo('Fortune Dragon 2X', '🐉')">🐉</button>
-                <button onclick="abrirJogo('Fortune Panda 2X', '🐼')">🐼</button>
+                <button onclick="resgatarBonusDiario()">🎁 Bônus</button>
+                <button onclick="abrirJogo('Fortune Tiger 2X', '🐯')">👑 VIP</button>
+                <button onclick="abrirCrash()">🚀 Crash</button>
+                <button onclick="abrirMines()">💎 Mines</button>
             </div>
             <nav class="menu">
-                <a href="#" class="ativo">🏠 Página Principal</a>
-                <a href="#jogos">🎰 Série Fortune</a>
-                <a href="#apostas">🕒 Últimas Apostas</a>
+                <p class="sub">JOGOS</p>
+                <a href="#jogos" class="ativo" onclick="filtrarCategoria('todos', this)">💎 Originais</a>
+                <a href="#jogos" onclick="filtrarCategoria('fortune', this)">🔥 Top Slots</a>
+                <a href="#jogos" onclick="filtrarCategoria('crash', this)">🚀 Crash Games</a>
+                <a href="#jogos" onclick="filtrarCategoria('mines', this)">💣 Mines & Mesa</a>
+                <p class="sub" style="margin-top:10px">CONTA</p>
+                <a href="#apostas">📊 Histórico</a>
                 <a href="#" onclick="resetarConta()">🔄 Resetar Saldo</a>
             </nav>
+            <div class="promo-side" onclick="document.getElementById('btn-depositar').click()">
+                <b>BÔNUS DE DEPÓSITO</b>
+                <p>Multiplique seu saldo fictício agora!</p>
+                <span>Resgatar</span>
+            </div>
         </aside>
 
+        <!-- Centro -->
         <main class="centro">
             <header class="topo">
-                <input type="text" id="busca" placeholder="🔍 Buscar jogos Fortune..." onkeyup="filtrarJogos()">
-                <div class="perfil">
-                    <div class="saldo">R$ <span id="valor-saldo">100,00</span> <button id="btn-depositar">+</button></div>
-                    <div class="user" id="nome-usuario" onclick="mudarNome()" style="cursor:pointer">😎 Jogador VIP</div>
-                </div>
+                <div class="bonus-pill" onclick="resgatarBonusDiario()">🎁 Bônus Diário: <b>Resgatar</b></div>
+                <div class="saldo">R$ <span id="valor-saldo">100,00</span> <button id="btn-depositar">+</button></div>
+                <div class="user" id="nome-usuario" onclick="mudarNome()" title="Clique para mudar nome">😎 Jogador VIP</div>
             </header>
 
-            <section class="banners">
-                <div class="ban roxo" onclick="document.getElementById('btn-depositar').click()">
-                    <div><h3>Depósitos Rápidos</h3><p>Recarregue e ganhe bônus</p></div><span>👑</span>
+            <!-- Hero: Banner Grande + Grade 2x2 -->
+            <section class="hero-grid">
+                <div class="hero-main">
+                    <div class="hero-info">
+                        <h1>GANHE BÔNUS<br>DIÁRIOS 2X.</h1>
+                        <p>Gire, multiplique e resgate suas recompensas exclusivas todos os dias!</p>
+                        <button onclick="resgatarBonusDiario()">🎁 Resgatar Agora</button>
+                    </div>
+                    <div class="hero-art">🐯🎁</div>
                 </div>
-                <div class="ban azul" onclick="abrirCrash()">
-                    <div><h3>Crash 2X</h3><p>Saque antes do foguete explodir!</p></div><span>🚀</span>
-                </div>
-                <div class="ban rosa" onclick="abrirMines()">
-                    <div><h3>Mines 2X</h3><p>Ache diamantes e evite bombas</p></div><span>💣</span>
+
+                <div class="hero-cards">
+                    <div class="h-card roxo" onclick="abrirJogo('Fortune Tiger 2X', '🐯')">
+                        <div><b>CASSINO</b><small>Slots 2X</small></div><span>🎰</span>
+                    </div>
+                    <div class="h-card azul" onclick="abrirCrash()">
+                        <div><b>CRASH</b><small>Ao Vivo</small></div><span>🚀</span>
+                    </div>
+                    <div class="h-card laranja" onclick="abrirMines()">
+                        <div><b>MINES</b><small>Diamantes</small></div><span>💣</span>
+                    </div>
+                    <div class="h-card verde" onclick="alert('Link de indicação copiado!')">
+                        <div><b>INDIQUE</b><small>Ganhe +2X</small></div><span>👑</span>
+                    </div>
                 </div>
             </section>
 
+            <!-- Faixa Ganhos Recentes -->
+            <section class="recent-wins">
+                <div class="sec-head"><span>👑 Ganhos Recentes</span></div>
+                <div class="wins-row">
+                    <div class="win-card"><span>🐯</span><b>Fortune Tiger</b><small>R$ 250,00</small></div>
+                    <div class="win-card"><span>🚀</span><b>Crash 2X</b><small>R$ 420,00</small></div>
+                    <div class="win-card"><span>🐰</span><b>Fortune Rabbit</b><small>R$ 180,00</small></div>
+                    <div class="win-card"><span>💣</span><b>Mines 2X</b><small>R$ 310,00</small></div>
+                    <div class="win-card"><span>🐉</span><b>Fortune Dragon</b><small>R$ 500,00</small></div>
+                    <div class="win-card"><span>🐂</span><b>Fortune Ox</b><small>R$ 140,00</small></div>
+                </div>
+            </section>
+
+            <!-- Catálogo com Abas e Capas Verticais -->
             <section id="jogos">
-                <h2>🔥 Coleção Fortune & Originais</h2>
-                <div class="grid-jogos">
-                    <div class="tile roxo" data-nome="fortune tiger tigre" onclick="abrirJogo('Fortune Tiger 2X', '🐯')"><span>🐯</span><b>Fortune Tiger</b></div>
-                    <div class="tile laranja" data-nome="fortune ox touro" onclick="abrirJogo('Fortune Ox 2X', '🐂')"><span>🐂</span><b>Fortune Ox</b></div>
-                    <div class="tile rosa" data-nome="fortune rabbit coelho" onclick="abrirJogo('Fortune Rabbit 2X', '🐰')"><span>🐰</span><b>Fortune Rabbit</b></div>
-                    <div class="tile indigo" data-nome="fortune mouse rato" onclick="abrirJogo('Fortune Mouse 2X', '🐭')"><span>🐭</span><b>Fortune Mouse</b></div>
-                    <div class="tile vermelho" data-nome="fortune dragon dragao" onclick="abrirJogo('Fortune Dragon 2X', '🐉')"><span>🐉</span><b>Fortune Dragon</b></div>
-                    <div class="tile verde" data-nome="fortune panda" onclick="abrirJogo('Fortune Panda 2X', '🐼')"><span>🐼</span><b>Fortune Panda</b></div>
-                    <div class="tile azul" data-nome="crash foguete" onclick="abrirCrash()"><span>🚀</span><b>Crash 2X</b></div>
-                    <div class="tile ciano" data-nome="mines minas" onclick="abrirMines()"><span>💣</span><b>Mines 2X</b></div>
+                <div class="sec-head"><h2>🎮 Todos os Jogos</h2></div>
+                <div class="filtros-bar">
+                    <div class="tabs">
+                        <button class="tab ativo" onclick="filtrarCategoria('todos', this)">💎 Todos</button>
+                        <button class="tab" onclick="filtrarCategoria('fortune', this)">🔥 Série Fortune</button>
+                        <button class="tab" onclick="filtrarCategoria('crash', this)">🚀 Crash</button>
+                        <button class="tab" onclick="filtrarCategoria('mines', this)">💣 Mines</button>
+                    </div>
+                    <input type="text" id="busca" placeholder="🔍 Buscar jogo..." onkeyup="filtrarJogos()">
+                </div>
+
+                <div class="grid-posters">
+                    <div class="poster roxo" data-cat="fortune" data-nome="fortune tiger" onclick="abrirJogo('Fortune Tiger 2X', '🐯')">
+                        <div class="p-art">🐯</div><div class="p-txt"><b>FORTUNE TIGER</b><small>NOVA GAMES 2X</small></div>
+                    </div>
+                    <div class="poster laranja" data-cat="fortune" data-nome="fortune ox" onclick="abrirJogo('Fortune Ox 2X', '🐂')">
+                        <div class="p-art">🐂</div><div class="p-txt"><b>FORTUNE OX</b><small>NOVA GAMES 2X</small></div>
+                    </div>
+                    <div class="poster rosa" data-cat="fortune" data-nome="fortune rabbit" onclick="abrirJogo('Fortune Rabbit 2X', '🐰')">
+                        <div class="p-art">🐰</div><div class="p-txt"><b>FORTUNE RABBIT</b><small>NOVA GAMES 2X</small></div>
+                    </div>
+                    <div class="poster vermelho" data-cat="fortune" data-nome="fortune dragon" onclick="abrirJogo('Fortune Dragon 2X', '🐉')">
+                        <div class="p-art">🐉</div><div class="p-txt"><b>FORTUNE DRAGON</b><small>NOVA GAMES 2X</small></div>
+                    </div>
+                    <div class="poster azul" data-cat="crash" data-nome="crash" onclick="abrirCrash()">
+                        <div class="p-art">🚀</div><div class="p-txt"><b>CRASH 2X</b><small>AO VIVO</small></div>
+                    </div>
+                    <div class="poster ciano" data-cat="mines" data-nome="mines" onclick="abrirMines()">
+                        <div class="p-art">💣</div><div class="p-txt"><b>MINES 2X</b><small>CAMPO MINADO</small></div>
+                    </div>
                 </div>
             </section>
 
+            <!-- Histórico -->
             <section id="apostas" class="historico">
-                <h2>📊 Últimas Apostas</h2>
+                <h2>📊 Suas Últimas Apostas</h2>
                 <table>
                     <thead><tr><th>Jogo</th><th>Jogador</th><th>Aposta</th><th>Resultado</th><th>Prêmio</th></tr></thead>
                     <tbody id="lista-historico"><tr class="vazio"><td colspan="5">Nenhuma aposta ainda.</td></tr></tbody>
@@ -71,21 +127,22 @@
             </section>
         </main>
 
+        <!-- Chat Direito -->
         <aside class="side-dir">
-            <div class="chat-head">💬 CHAT GERAL <small>🟢 147 online</small></div>
+            <div class="chat-head">💬 Chat ao Vivo <small>🟢 147</small></div>
             <div class="chat-msgs" id="chat-mensagens">
-                <div class="msg"><b>🦊 Lucas:</b> Fortune Rabbit soltou a carta 2X! 🐰🔥</div>
-                <div class="msg"><b>🐼 Mariana:</b> Fortune Dragon tá muito bom hoje!</div>
-                <div class="msg"><b>🦁 Rafael:</b> Boa sorte galera 🚀</div>
+                <div class="msg"><b>🦊 Lucas:</b> Resgatei o bônus diário e fui pro Tigre! 🔥</div>
+                <div class="msg"><b>🐼 Mariana:</b> Fortune Rabbit tá pagando demais hoje!</div>
+                <div class="msg"><b>🦁 Rafael:</b> Boa sorte a todos na NOVA GAMES 2X 🚀</div>
             </div>
             <form class="chat-form" onsubmit="enviarMensagemChat(event)">
-                <input type="text" id="input-chat" placeholder="Digite aqui..." required>
+                <input type="text" id="input-chat" placeholder="Enviar mensagem..." required>
                 <button type="submit">➤</button>
             </form>
         </aside>
     </div>
 
-    <!-- Modal 1: Roleta Série Fortune -->
+    <!-- Modal 1: Slots -->
     <div id="modal-jogo" class="modal oculto">
         <div class="modal-box">
             <div class="modal-top"><h3 id="titulo-jogo-modal">Fortune</h3><button onclick="fecharModais()">✖</button></div>
@@ -102,7 +159,7 @@
         </div>
     </div>
 
-    <!-- Modal 2: Crash -->
+        <!-- Modal 2: Crash -->
     <div id="modal-crash" class="modal oculto">
         <div class="modal-box">
             <div class="modal-top"><h3>🚀 CRASH 2X</h3><button onclick="fecharModais()">✖</button></div>
